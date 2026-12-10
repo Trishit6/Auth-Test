@@ -77,9 +77,12 @@ template.
 
 ## Routes
 
-- `/login` — Clerk sign-in (plus its subpaths, e.g. MFA)
-- `/signup` — Clerk sign-up
-- `/` — dashboard, only visible when signed in
+- `/login` - sign-in form (email + password; on a new device an email code is
+  requested for Device Trust)
+- `/signup` - sign-up form (email + password, then an email OTP verification
+  step; "Resend code" can be clicked to send another code)
+- `/forgot-password` - reset flow (email → reset code → new password)
+- `/` - dashboard, only visible when signed in
 
 ## Layout
 

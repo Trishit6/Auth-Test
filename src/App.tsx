@@ -1,8 +1,10 @@
-import { SignIn, SignUp } from "@clerk/react";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
 import type { ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Dashboard } from "./routes/Dashboard";
+import { SignInPage } from "./pages/SignInPage";
+import { SignUpPage } from "./pages/SignUpPage";
+import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 
 export default function App() {
   return (
@@ -17,32 +19,30 @@ export default function App() {
           }
         />
         <Route
-          path="/login/*"
+          path="/login"
           element={
             <RequireNoAuth>
-              <SignIn
-                routing="path"
-                path="/login"
-                signUpUrl="/signup"
-                fallbackRedirectUrl="/"
-              />
+              <SignInPage />
             </RequireNoAuth>
           }
         />
         <Route
-          path="/signup/*"
+          path="/signup"
           element={
             <RequireNoAuth>
-              <SignUp
-                routing="path"
-                path="/signup"
-                signInUrl="/login"
-                fallbackRedirectUrl="/"
-              />
+              <SignUpPage />
             </RequireNoAuth>
           }
         />
-        {/* Clerk owns any remaining /login or /signup subpaths (MFA, SSO…). */}
+        <Route
+          path="/forgot-password"
+          element={
+            <RequireNoAuth>
+              <ForgotPasswordPage />
+            </RequireNoAuth>
+          }
+        />
+        {/* Clerk owns any remaining subpaths (MFA, SSO…). */}
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </main>

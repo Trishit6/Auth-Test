@@ -20,6 +20,9 @@ backend is the Convex deployment selected in `.env.local`.
 - `pnpm codegen` — regenerate `convex/_generated/`. Requires a logged-in Convex
   session with access to the deployment; without it, codegen fails, so types
   must be updated with `convex dev` where access exists.
+- `pnpm clerk <command>` — the Clerk CLI (devDependency). There is **no**
+  `clerk dev`; the dev servers are `pnpm dev` and `pnpm dev:backend`. Useful:
+  `pnpm clerk doctor`, `pnpm clerk env pull`, `pnpm clerk whoami`.
 - No test runner or test files exist.
 
 ## Auth wiring (easy to get wrong)
@@ -52,9 +55,13 @@ backend is the Convex deployment selected in `.env.local`.
 - `Dashboard` upserts the user row from an effect (StrictMode-safe because the
   mutation upserts by index). If you add authenticated data, follow the same
   `tokenIdentifier` ownership pattern.
-- Sign-in/up use Clerk's prebuilt `<SignIn>/<SignUp>` with `routing="path"` and
-  wildcard routes (`/login/*`, `/signup/*`). Keep the wildcards or Clerk's MFA
-  and SSO subpaths will fall through to the catch-all redirect.
+- Auth forms are custom (no prebuilt `<SignIn>/<SignUp>`): `src/pages/SignInPage.tsx`
+  (email + password, plus the Device Trust email code when enabled), `src/pages/SignUpPage.tsx`
+  (email + password, then the email OTP verification), and
+  `src/pages/ForgotPasswordPage.tsx` (email → reset code → new password).
+  They use the Clerk v6 signal API (`useSignIn`/`useSignUp`) and the
+  `resetPasswordEmailCode`, `mfa`, and `verifications` methods. Routes are
+  `/login`, `/signup`, and `/forgot-password`.
 - `SignOut` passes `{ redirectUrl: "/login" }`; there is no `afterSignOutUrl`
   prop in use.
 

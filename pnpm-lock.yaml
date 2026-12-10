@@ -14,6 +14,9 @@ importers:
       convex:
         specifier: ^1.51.1
         version: 1.51.1(@clerk/react@6.20.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      framer-motion:
+        specifier: ^15.0.2
+        version: 15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -39,6 +42,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.0
         version: 6.3.1(vite@8.4.2(@types/node@26.6.11)(esbuild@0.27.0))
+      clerk:
+        specifier: ^4.6.0
+        version: 4.6.0
       oxlint:
         specifier: ^1.94.0
         version: 1.97.0
@@ -50,6 +56,50 @@ importers:
         version: 8.4.2(@types/node@26.6.11)(esbuild@0.27.0)
 
 packages:
+
+  '@clerk/cli-darwin-arm64@4.6.0':
+    resolution: {integrity: sha512-tXJKypAr3npH88EYgevUsqQJs+BevDS2/Kj+UpjL3boSVU/3B+CkUjd1UdSfPrjedtVfT+C2fnOKaKbBTBtpFw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@clerk/cli-darwin-x64@4.6.0':
+    resolution: {integrity: sha512-jbDZlXGfR2CuRdHfZNLOtF9sw0BB9+1kepgzqvkAsYDnd+i0l2qHfzcDknDqiXGpF6x91fryv6/FORW18dRptA==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@clerk/cli-linux-arm64-musl@4.6.0':
+    resolution: {integrity: sha512-9XY/DuD+n47fiGCozKkT2L5ltbZaEsthGVcdGgroI4vtF7H3VF7XNtTSBsVVjU3n+4bUJfYzlPmC/xi2Ozbk3Q==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@clerk/cli-linux-arm64@4.6.0':
+    resolution: {integrity: sha512-+0t2ezUZLPsR72hGfGz3rayKIM+3QmcRP2H/QKpCQNrNwHECrG9iCNXf6e3nRrMiqHixMfCjmnG9newqgO+g4Q==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@clerk/cli-linux-x64-musl@4.6.0':
+    resolution: {integrity: sha512-MqJkLh7NshGhD+2/8aY0XDDF3dw1ivB8EFtV75x5QsCLQryVpki/yqNv6a/PDM3HiEgDBw8gZpf76PSNmFhE0Q==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@clerk/cli-linux-x64@4.6.0':
+    resolution: {integrity: sha512-r3R5dJqBVl5xV/M9PZf6PJ3c44Dp7au45C8inwKG9F3fpvuZancrHrSJXYpS0xGNY/z8+tu0XhD1y2SbN8eGdw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@clerk/cli-win32-arm64@4.6.0':
+    resolution: {integrity: sha512-NmFkigHyCeIeGqrZBWhy0osKriPQUvXWDLZ3EifvFcc6mCr2/NXfdAIVulZ8LW83b6p7PvGlUrEGpVH4L9i5mA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@clerk/cli-win32-x64@4.6.0':
+    resolution: {integrity: sha512-QExwgOw+YTghAWPqaKs0DlNYM/1WijdnoAT92Tf25D0nytcNkjcS9pWW8C+in5aKrB/nFI0vBC4RYddEVwj2mA==}
+    cpu: [x64]
+    os: [win32]
 
   '@clerk/react@6.20.1':
     resolution: {integrity: sha512-++G/32CH21hbFiKUxR3I+HXrWDlpxPWhcSB7bhf3mryLcJSxJHqjf7s6RlEeHKhbi0leEnq8mkWbty3PFK74uA==}
@@ -608,6 +658,11 @@ packages:
       oxc-transform-react:
         optional: true
 
+  clerk@4.6.0:
+    resolution: {integrity: sha512-2zaF9GEudZKEDGJhb5C8EaxOLm3FGbfk0fCpSTewvg6oMzyWWeFtzpmt3moE+EGUxVZOFePLIYmJljbwhuJZUQ==}
+    engines: {node: '>=20.0.0'}
+    hasBin: true
+
   convex@1.51.1:
     resolution: {integrity: sha512-LAtNLHcSmLJrzIGi+NieEqeDrRv5APTeNFaNsp7PVY98LM4e5VDZer8JRoGe0mXCcg2oAVOUTsP4QjivKkOiow==}
     engines: {node: '>=22.0.0', npm: '>=7.0.0'}
@@ -657,6 +712,20 @@ packages:
       picomatch: ^3 || ^4
     peerDependenciesMeta:
       picomatch:
+        optional: true
+
+  framer-motion@15.0.2:
+    resolution: {integrity: sha512-/yY8W6Fkgno4UreORp3I/DzVa2IBCjMWEZ4/c0QdYApKpsBaVY1eRRVbLMh1DviJsZvl/hCDCkrjMGXec2dgsw==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+      remix: ^3.1.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      remix:
         optional: true
 
   fsevents@2.3.3:
@@ -743,6 +812,12 @@ packages:
   lightningcss@1.33.0:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
+
+  motion-dom@15.0.2:
+    resolution: {integrity: sha512-fFpgpfgrANJ7Xp+MY7USe//PCHPXMsWOq7udKFP0qhNLsv8+r/vTm3qTMQZL5NWKNtxBltDUNvIA2UZMFCql9g==}
+
+  motion-utils@15.0.0:
+    resolution: {integrity: sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==}
 
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
@@ -911,6 +986,30 @@ packages:
         optional: true
 
 snapshots:
+
+  '@clerk/cli-darwin-arm64@4.6.0':
+    optional: true
+
+  '@clerk/cli-darwin-x64@4.6.0':
+    optional: true
+
+  '@clerk/cli-linux-arm64-musl@4.6.0':
+    optional: true
+
+  '@clerk/cli-linux-arm64@4.6.0':
+    optional: true
+
+  '@clerk/cli-linux-x64-musl@4.6.0':
+    optional: true
+
+  '@clerk/cli-linux-x64@4.6.0':
+    optional: true
+
+  '@clerk/cli-win32-arm64@4.6.0':
+    optional: true
+
+  '@clerk/cli-win32-x64@4.6.0':
+    optional: true
 
   '@clerk/react@6.20.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -1198,6 +1297,17 @@ snapshots:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.4.2(@types/node@26.6.11)(esbuild@0.27.0)
 
+  clerk@4.6.0:
+    optionalDependencies:
+      '@clerk/cli-darwin-arm64': 4.6.0
+      '@clerk/cli-darwin-x64': 4.6.0
+      '@clerk/cli-linux-arm64': 4.6.0
+      '@clerk/cli-linux-arm64-musl': 4.6.0
+      '@clerk/cli-linux-x64': 4.6.0
+      '@clerk/cli-linux-x64-musl': 4.6.0
+      '@clerk/cli-win32-arm64': 4.6.0
+      '@clerk/cli-win32-x64': 4.6.0
+
   convex@1.51.1(@clerk/react@6.20.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       esbuild: 0.27.0
@@ -1252,6 +1362,14 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  framer-motion@15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      motion-dom: 15.0.2
+      motion-utils: 15.0.0
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   fsevents@2.3.3:
     optional: true
@@ -1308,6 +1426,12 @@ snapshots:
       lightningcss-linux-x64-musl: 1.33.0
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
+
+  motion-dom@15.0.2:
+    dependencies:
+      motion-utils: 15.0.0
+
+  motion-utils@15.0.0: {}
 
   nanoid@3.3.20: {}
 
