@@ -9,6 +9,8 @@ export default function App() {
   return (
     <main className="app">
       <Routes>
+        {/* Root immediately redirects to login; once signed in the
+            dashboard redirects back here, which then shows Dashboard */}
         <Route
           path="/"
           element={
@@ -33,8 +35,18 @@ export default function App() {
             </RequireNoAuth>
           }
         />
+        {/* Catch-all: any unknown path goes to login */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </main>
+  );
+}
+
+function Spinner() {
+  return (
+    <div className="auth-card loading-card">
+      <span className="spinner" aria-label="Loading…" />
+    </div>
   );
 }
 
@@ -42,7 +54,7 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AuthLoading>
-        <p className="status">Loading…</p>
+        <Spinner />
       </AuthLoading>
       <Unauthenticated>
         <Navigate to="/login" replace />
@@ -56,7 +68,7 @@ function RequireNoAuth({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AuthLoading>
-        <p className="status">Loading…</p>
+        <Spinner />
       </AuthLoading>
       <Authenticated>
         <Navigate to="/" replace />
