@@ -1,6 +1,14 @@
 import type { AuthConfig } from "convex/server";
-import { convexAuthProvider } from "@convex-dev/auth/server";
+import { env } from "./_generated/server";
 
 export default {
-  providers: [convexAuthProvider()],
+  providers: [
+    {
+      // Clerk Frontend API URL, e.g. https://verb-noun-00.clerk.accounts.dev
+      // Set on the Convex deployment with:
+      //   pnpm exec convex env set CLERK_JWT_ISSUER_DOMAIN <url>
+      domain: env.CLERK_JWT_ISSUER_DOMAIN,
+      applicationID: "convex",
+    },
+  ],
 } satisfies AuthConfig;

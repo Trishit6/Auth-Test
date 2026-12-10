@@ -1,16 +1,13 @@
-import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
-import React from "react";
+import { SignIn, SignUp } from "@clerk/react";
+import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
+import type { ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Dashboard } from "./routes/Dashboard";
-import { LogIn } from "./routes/LogIn";
-import { SignUp } from "./routes/SignUp";
 
 export default function App() {
   return (
     <main className="app">
       <Routes>
-        {/* Root immediately redirects to login; once signed in the
-            dashboard redirects back here, which then shows Dashboard */}
         <Route
           path="/"
           element={
@@ -20,22 +17,32 @@ export default function App() {
           }
         />
         <Route
-          path="/login"
+          path="/login/*"
           element={
             <RequireNoAuth>
-              <LogIn />
+              <SignIn
+                routing="path"
+                path="/login"
+                signUpUrl="/signup"
+                fallbackRedirectUrl="/"
+              />
             </RequireNoAuth>
           }
         />
         <Route
-          path="/signup"
+          path="/signup/*"
           element={
             <RequireNoAuth>
-              <SignUp />
+              <SignUp
+                routing="path"
+                path="/signup"
+                signInUrl="/login"
+                fallbackRedirectUrl="/"
+              />
             </RequireNoAuth>
           }
         />
-        {/* Catch-all: any unknown path goes to login */}
+        {/* Clerk owns any remaining /login or /signup subpaths (MFA, SSO…). */}
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </main>
@@ -50,7 +57,7 @@ function Spinner() {
   );
 }
 
-function RequireAuth({ children }: { children: React.ReactNode }) {
+function RequireAuth({ children }: { children: ReactNode }) {
   return (
     <>
       <AuthLoading>
@@ -64,7 +71,7 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
   );
 }
 
-function RequireNoAuth({ children }: { children: React.ReactNode }) {
+function RequireNoAuth({ children }: { children: ReactNode }) {
   return (
     <>
       <AuthLoading>

@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:backend": "convex dev --once --configure=new",
-    "build": "tsc -b && vite build",
+    "dev:backend": "convex dev",
+    "build": "tsc -b && tsc -p convex/tsconfig.json --noEmit && vite build",
+    "typecheck": "tsc -b && tsc -p convex/tsconfig.json --noEmit",
+    "codegen": "convex codegen",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -16,11 +18,12 @@
     ]
   },
   "dependencies": {
-    "@convex-dev/auth": "^2.1.0",
+    "@clerk/react": "^6.20.1",
     "convex": "^1.51.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "resend": "^6.43.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
